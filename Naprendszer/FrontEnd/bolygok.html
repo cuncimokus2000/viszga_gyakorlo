@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A naprendszer égitestjei</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light navbar-custom shadow-sm">
+    <div class="container justify-content-center">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menü váltása">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+        <ul class="navbar-nav gap-2 text-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Kezdőoldal</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="bolygok.html">A naprendszer égitestjei</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="hozzaadas.html">Új égitest feltöltése</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="bolygotorles.html">Égitest törlése</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h1 class="text-center fw-bold mb-2">Égitestek listája</h1>
+    <p class="text-center mb-4">Az adatbázisban szereplő bolygók és égitestek adatai. Kattintson az utazási idő gombra a fénysebességű menetidő kiszámításához.</p>
+
+    <div id="statusMessage" class="alert alert-danger d-none" role="alert"></div>
+    <div id="planetsContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API_BASE = 'http://localhost:5500/api';
+
+    const PLANET_IMAGES = {
+      'merkur': 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg',
+      'venusz': 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg',
+      'fold': 'https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg',
+      'mars': 'https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg',
+      'jupiter': 'https://upload.wikimedia.org/wikipedia/commons/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg',
+      'szaturnusz': 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg',
+      'uranusz': 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg',
+      'neptunusz': 'https://upload.wikimedia.org/wikipedia/commons/6/63/Neptune_-_Voyager_2_%2829347980845%29.jpg'
+    };
+
+        planets.forEach((planet) => {
+          const key = normalizeKey(planet.neve);
+          const imgSrc = PLANET_IMAGES[key] || 'https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg';
+          const typeLabel = planet.tipus_neve || `Típus ID: ${planet.tipus_id}`;
+          const travelMsg = calculateLightTravelMessage(planet.fold_tavolsag);
+          const btn = col.querySelector('.travel-btn');
+          const resultBox = col.querySelector('.travel-result');
+          btn.addEventListener('click', () => {
+            resultBox.textContent = travelMsg;
+            alert(travelMsg);
+          });
+
+          container.appendChild(col);
+        });
+      
+
+    loadPlanets();
+  </script>
+</body>
+</html>
