@@ -19,6 +19,29 @@ const db = mysql.createConnection({
 });
 
 
+
+
+
+// Összes bolygó lekérdezése
+app.get('/api/bolygok', (req, res) => {
+
+    const sql = `
+        SELECT *
+        FROM bolygok b
+        INNER JOIN bolygo_tipusok bt
+        ON b.tipus_id = bt.tipus_id
+    `;
+    db.query(sql, (err, eredmeny) => {
+        if (err) {
+            return res.status(500).json({
+                uzenet: 'Adatbázis lekérdezési hiba!'
+            });
+        }
+        res.status(200).json(eredmeny);
+    });
+});
+ 
+
 // Adatbázis kapcsolat ellenőrzése
 db.connect((err) => {
     if (err) {
