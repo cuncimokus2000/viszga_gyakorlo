@@ -5,7 +5,6 @@ import HomePage from './pages/HomePage';
 import UsersPage from './pages/UsersPage';
 import UserDetailPage from './pages/UserDetailPage';
 import Navbar from './components/Navbar';
-
 import './App.css';
 export default function App() {
   return (
